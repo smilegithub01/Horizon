@@ -30,7 +30,7 @@
         "topic_dedup": true
       },
       "tech-blog": {
-        "threshold": 4.0,
+        "threshold": 5.5,
         "topic_dedup": false
       },
       "finance-news": {
@@ -39,98 +39,36 @@
       }
     }
   },
-  "sources": {
-    "github": [
-      {
-        "type": "user_events",
-        "username": "karpathy",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "vllm-project",
-        "repo": "vllm",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "sgl-project",
-        "repo": "sglang",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
-        "enabled": true,
-        "profile": "tech-news"
-      }
+  "display": {
+    "icon_style": "emoji"
+  },
+  "email": {
+    "enabled": false
+  },
+  "collection": {
+    "time_window_hours": 24
+  },
+  "digest": {
+    "max_items": 20,
+    "profile_order": [
+      "tech-news",
+      "finance-news",
+      "tech-blog"
     ],
+    "category_groups": {},
+    "default_group": "other",
+    "default_group_limit": null
+  },
+  "sources": {
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
+      "fetch_top_stories": 20,
+      "min_score": 120,
       "profile": "tech-news"
     },
-    "rss": [
-      {
-        "name": "Simon Willison",
-        "url": "https://simonwillison.net/atom/everything/",
-        "enabled": true,
-        "category": "ai-tools",
-        "profile": "tech-news"
-      },
-      {
-        "name": "vLLM Blog",
-        "url": "https://vllm.ai/blog/rss.xml",
-        "enabled": true,
-        "category": "llm-inference",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
-        "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
-        "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "GitHub Trending - Daily",
-        "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml",
-        "enabled": true,
-        "category": "github-trending",
-        "profile": "tech-news"
-      },
-      {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
-        "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
-      },
-      {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
-      }
-    ],
     "reddit": {
       "enabled": true,
+      "fetch_comments": 5,
       "subreddits": [
         {
           "subreddit": "MachineLearning",
@@ -138,83 +76,36 @@
           "sort": "hot",
           "time_filter": "day",
           "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
+          "min_score": 50,
           "profile": "tech-news"
         }
       ],
-      "users": [],
-      "fetch_comments": 10
+      "users": []
     },
-    "telegram": {
-      "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
-        }
-      ]
-    }
-  },
-  "collection": {
-    "time_window_hours": 24
-  },
-  "digest": {
-    "max_items": null,
-    "profile_order": [
-      "tech-news",
-      "tech-blog",
-      "finance-news"
-    ],
-    "category_groups": {},
-    "default_group": "other",
-    "default_group_limit": null
+    "rss": [
+      {"name": "OpenAI News", "url": "https://openai.com/news/rss.xml", "enabled": true, "category": "ai", "profile": "tech-news"},
+      {"name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "enabled": true, "category": "ai", "profile": "tech-blog", "content_extractor": "trafilatura"},
+      {"name": "arXiv cs.AI", "url": "https://rss.arxiv.org/rss/cs.AI", "enabled": true, "category": "ai-research", "profile": "tech-blog"},
+      {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "enabled": true, "category": "ai-tools", "profile": "tech-news"},
+      {"name": "Financial Times Markets", "url": "https://www.ft.com/markets?format=rss", "enabled": true, "category": "finance", "profile": "finance-news"},
+      {"name": "Federal Reserve Press", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "enabled": true, "category": "finance-macro", "profile": "finance-news"},
+      {"name": "ECB Press Releases", "url": "https://www.ecb.europa.eu/rss/press.html", "enabled": true, "category": "finance-macro", "profile": "finance-news"},
+      {"name": "Financial Times Banks", "url": "https://www.ft.com/companies/banks?format=rss", "enabled": true, "category": "banking", "profile": "finance-news"},
+      {"name": "BIS & FSI Publications", "url": "https://www.bis.org/doclist/bis_fsi_publs.rss", "enabled": true, "category": "banking-regulation", "profile": "finance-news"},
+      {"name": "BIS Press Releases", "url": "https://www.bis.org/doclist/all_pressrels.rss", "enabled": true, "category": "banking-regulation", "profile": "finance-news"},
+      {"name": "Finextra Headlines", "url": "https://www.finextra.com/rss/headlines.aspx", "enabled": true, "category": "banking-fintech", "profile": "finance-news", "content_extractor": "trafilatura"},
+      {"name": "WWD Fashion", "url": "https://wwd.com/feed/", "enabled": true, "category": "fashion", "profile": "tech-news"},
+      {"name": "Fashionista", "url": "https://fashionista.com/.rss/full/", "enabled": true, "category": "fashion", "profile": "tech-news"},
+      {"name": "Dezeen", "url": "https://www.dezeen.com/feed/", "enabled": true, "category": "fashion-design", "profile": "tech-news"},
+      {"name": "Wallpaper*", "url": "https://www.wallpaper.com/feeds/all", "enabled": true, "category": "fashion-design", "profile": "tech-news"},
+      {"name": "Highsnobiety", "url": "https://www.highsnobiety.com/feeds/rss/", "enabled": true, "category": "fashion-streetwear", "profile": "tech-news"},
+      {"name": "Hypebeast", "url": "https://hypebeast.com/feed", "enabled": true, "category": "fashion-streetwear", "profile": "tech-news"}
+    ]
   },
   "webhook": {
-    "enabled": true,
-    "url_env": "HORIZON_WEBHOOK_URL",
-    "delivery": "summary_and_items",
-    "overview_position": "last",
-    "platform": "feishu",
-    "layout": "collapsible",
-    "fallback_layout": "markdown",
-    "languages": [
-      "zh"
-    ],
-    "request_body": {
-      "msg_type": "interactive",
-      "card": {
-        "schema": "2.0",
-        "config": {
-          "wide_screen_mode": true
-        },
-        "header": {
-          "title": {
-            "tag": "plain_text",
-            "content": "#{message_title}"
-          },
-          "template": "blue"
-        },
-        "body": {
-          "elements": [
-            {
-              "tag": "markdown",
-              "content": "#{summary}"
-            }
-          ]
-        }
-      }
-    },
-    "headers": ""
+    "enabled": false
+  },
+  "wechat": {
+    "enabled": false
   }
 }
