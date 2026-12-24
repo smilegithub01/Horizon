@@ -2,23 +2,19 @@
   "ai": {
     "models": [
       {
-        "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
-        "api_key_env": "GOOGLE_API_KEY"
-      },
-      {
-        "provider": "gemini",
-        "model": "gemini-4-helium",
-        "api_key_env": "GOOGLE_API_KEY"
+        "provider": "openai",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "base_url": "https://integrate.api.nvidia.com/v1",
+        "api_key_env": "NVIDIA_API_KEY"
       }
     ],
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 5,
+    "throttle_sec": 2,
     "languages": [
       "zh"
     ],
-    "analysis_concurrency": 2,
+    "analysis_concurrency": 4,
     "enrichment_concurrency": 2
   },
   "processing": {
