@@ -42,9 +42,6 @@
   "display": {
     "icon_style": "emoji"
   },
-  "email": {
-    "enabled": false
-  },
   "collection": {
     "time_window_hours": 24
   },
