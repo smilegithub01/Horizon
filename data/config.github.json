@@ -3,18 +3,18 @@
     "models": [
       {
         "provider": "gemini",
-        "model": "gemini-4-helium",
+        "model": "gemini-3.5-flash-lite",
         "api_key_env": "GOOGLE_API_KEY"
       },
       {
         "provider": "gemini",
-        "model": "gemini-3.5-flash-lite",
+        "model": "gemini-4-helium",
         "api_key_env": "GOOGLE_API_KEY"
       }
     ],
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 2,
+    "throttle_sec": 5,
     "languages": [
       "zh"
     ],
@@ -59,7 +59,7 @@
   "sources": {
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 20,
+      "fetch_top_stories": 10,
       "min_score": 120,
       "profile": "tech-news"
     },
@@ -82,7 +82,6 @@
     "rss": [
       {"name": "OpenAI News", "url": "https://openai.com/news/rss.xml", "enabled": true, "category": "ai", "profile": "tech-news"},
       {"name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "enabled": true, "category": "ai", "profile": "tech-blog", "content_extractor": "trafilatura"},
-      {"name": "arXiv cs.AI", "url": "https://rss.arxiv.org/rss/cs.AI", "enabled": true, "category": "ai-research", "profile": "tech-blog"},
       {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "enabled": true, "category": "ai-tools", "profile": "tech-news"},
       {"name": "Financial Times Markets", "url": "https://www.ft.com/markets?format=rss", "enabled": true, "category": "finance", "profile": "finance-news"},
       {"name": "Federal Reserve Press", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "enabled": true, "category": "finance-macro", "profile": "finance-news"},
