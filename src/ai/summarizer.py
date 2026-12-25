@@ -17,6 +17,14 @@ _MARKDOWN_BLOCK_START = re.compile(r"(?m)^( {0,3})(>|[-+] )")
 # A backslash before a digit is not an escape, so escape the dot instead.
 _MARKDOWN_ORDERED_START = re.compile(r"(?m)^( {0,3}\d+)(\. )")
 _URL_SAFE_CHARS = ":/?#[]@!$&'*,;=~%+"
+_INTERNAL_REF_PATTERN = re.compile(
+    r"\s*[(\uff08\[]\s*tool-\d+(?:-\d+)?(?:\s*[,;\u3001\uff0c\uff1b]\s*tool-\d+(?:-\d+)?)*\s*[)\uff09\]]"
+)
+
+
+def _strip_internal_refs(text: str) -> str:
+    """Remove leaked internal tool citation markers such as (tool-1-1) or （tool-1-1）."""
+    return _INTERNAL_REF_PATTERN.sub("", text)
 
 
 def _escape_markdown(value: object) -> str:
@@ -335,9 +343,11 @@ class DailySummarizer:
             else None
         )
 
-        summary = _escape_markdown(summary)
+        summary = _escape_markdown(_strip_internal_refs(summary))
         primary_content = (
-            _escape_markdown(primary_block.content) if primary_block else ""
+            _escape_markdown(_strip_internal_refs(primary_block.content))
+            if primary_block
+            else ""
         )
 
         if language == "zh":
@@ -381,7 +391,7 @@ class DailySummarizer:
                 if block.primary:
                     continue
                 block_title = _escape_markdown(block.title)
-                block_content = _escape_markdown(block.content)
+                block_content = _escape_markdown(_strip_internal_refs(block.content))
                 if language == "zh":
                     block_title = _pangu(block_title)
                     block_content = _pangu(block_content)

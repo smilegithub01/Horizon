@@ -22,7 +22,7 @@
     "default_profile": "tech-news",
     "profile_settings": {
       "tech-news": {
-        "threshold": 7.0,
+        "threshold": 6.5,
         "topic_dedup": true
       },
       "tech-blog": {
@@ -30,7 +30,11 @@
         "topic_dedup": false
       },
       "finance-news": {
-        "threshold": 7.0,
+        "threshold": 6.5,
+        "topic_dedup": true
+      },
+      "fashion-news": {
+        "threshold": 6.0,
         "topic_dedup": true
       }
     }
@@ -43,14 +47,51 @@
   },
   "digest": {
     "max_items": 20,
+    "group_by": "category",
     "profile_order": [
       "tech-news",
       "finance-news",
+      "fashion-news",
       "tech-blog"
     ],
-    "category_groups": {},
+    "category_groups": {
+      "ai": {
+        "name": "AI & Tech",
+        "limit": 5,
+        "categories": [
+          "ai",
+          "ai-tools"
+        ]
+      },
+      "finance": {
+        "name": "Finance & Macro",
+        "limit": 4,
+        "categories": [
+          "finance",
+          "finance-macro"
+        ]
+      },
+      "banking": {
+        "name": "Banking & Regulation",
+        "limit": 4,
+        "categories": [
+          "banking",
+          "banking-regulation",
+          "banking-fintech"
+        ]
+      },
+      "fashion": {
+        "name": "Fashion & Design",
+        "limit": 4,
+        "categories": [
+          "fashion",
+          "fashion-design",
+          "fashion-streetwear"
+        ]
+      }
+    },
     "default_group": "other",
-    "default_group_limit": null
+    "default_group_limit": 3
   },
   "sources": {
     "hackernews": {
@@ -76,22 +117,120 @@
       "users": []
     },
     "rss": [
-      {"name": "OpenAI News", "url": "https://openai.com/news/rss.xml", "enabled": true, "category": "ai", "profile": "tech-news"},
-      {"name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "enabled": true, "category": "ai", "profile": "tech-blog", "content_extractor": "trafilatura"},
-      {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "enabled": true, "category": "ai-tools", "profile": "tech-news"},
-      {"name": "Financial Times Markets", "url": "https://www.ft.com/markets?format=rss", "enabled": true, "category": "finance", "profile": "finance-news"},
-      {"name": "Federal Reserve Press", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "enabled": true, "category": "finance-macro", "profile": "finance-news"},
-      {"name": "ECB Press Releases", "url": "https://www.ecb.europa.eu/rss/press.html", "enabled": true, "category": "finance-macro", "profile": "finance-news"},
-      {"name": "Financial Times Banks", "url": "https://www.ft.com/companies/banks?format=rss", "enabled": true, "category": "banking", "profile": "finance-news"},
-      {"name": "BIS & FSI Publications", "url": "https://www.bis.org/doclist/bis_fsi_publs.rss", "enabled": true, "category": "banking-regulation", "profile": "finance-news"},
-      {"name": "BIS Press Releases", "url": "https://www.bis.org/doclist/all_pressrels.rss", "enabled": true, "category": "banking-regulation", "profile": "finance-news"},
-      {"name": "Finextra Headlines", "url": "https://www.finextra.com/rss/headlines.aspx", "enabled": true, "category": "banking-fintech", "profile": "finance-news", "content_extractor": "trafilatura"},
-      {"name": "WWD Fashion", "url": "https://wwd.com/feed/", "enabled": true, "category": "fashion", "profile": "tech-news"},
-      {"name": "Fashionista", "url": "https://fashionista.com/.rss/full/", "enabled": true, "category": "fashion", "profile": "tech-news"},
-      {"name": "Dezeen", "url": "https://www.dezeen.com/feed/", "enabled": true, "category": "fashion-design", "profile": "tech-news"},
-      {"name": "Wallpaper*", "url": "https://www.wallpaper.com/feeds/all", "enabled": true, "category": "fashion-design", "profile": "tech-news"},
-      {"name": "Highsnobiety", "url": "https://www.highsnobiety.com/feeds/rss/", "enabled": true, "category": "fashion-streetwear", "profile": "tech-news"},
-      {"name": "Hypebeast", "url": "https://hypebeast.com/feed", "enabled": true, "category": "fashion-streetwear", "profile": "tech-news"}
+      {
+        "name": "OpenAI News",
+        "url": "https://openai.com/news/rss.xml",
+        "enabled": true,
+        "category": "ai",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Hugging Face Blog",
+        "url": "https://huggingface.co/blog/feed.xml",
+        "enabled": true,
+        "category": "ai",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Simon Willison",
+        "url": "https://simonwillison.net/atom/everything/",
+        "enabled": true,
+        "category": "ai-tools",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Financial Times Markets",
+        "url": "https://www.ft.com/markets?format=rss",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news"
+      },
+      {
+        "name": "Federal Reserve Press",
+        "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+        "enabled": true,
+        "category": "finance-macro",
+        "profile": "finance-news"
+      },
+      {
+        "name": "ECB Press Releases",
+        "url": "https://www.ecb.europa.eu/rss/press.html",
+        "enabled": true,
+        "category": "finance-macro",
+        "profile": "finance-news"
+      },
+      {
+        "name": "Financial Times Banks",
+        "url": "https://www.ft.com/companies/banks?format=rss",
+        "enabled": true,
+        "category": "banking",
+        "profile": "finance-news"
+      },
+      {
+        "name": "BIS & FSI Publications",
+        "url": "https://www.bis.org/doclist/bis_fsi_publs.rss",
+        "enabled": true,
+        "category": "banking-regulation",
+        "profile": "finance-news"
+      },
+      {
+        "name": "BIS Press Releases",
+        "url": "https://www.bis.org/doclist/all_pressrels.rss",
+        "enabled": true,
+        "category": "banking-regulation",
+        "profile": "finance-news"
+      },
+      {
+        "name": "Finextra Headlines",
+        "url": "https://www.finextra.com/rss/headlines.aspx",
+        "enabled": true,
+        "category": "banking-fintech",
+        "profile": "finance-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "WWD Fashion",
+        "url": "https://wwd.com/feed/",
+        "enabled": true,
+        "category": "fashion",
+        "profile": "fashion-news"
+      },
+      {
+        "name": "Fashionista",
+        "url": "https://fashionista.com/.rss/full/",
+        "enabled": true,
+        "category": "fashion",
+        "profile": "fashion-news"
+      },
+      {
+        "name": "Dezeen",
+        "url": "https://www.dezeen.com/feed/",
+        "enabled": true,
+        "category": "fashion-design",
+        "profile": "fashion-news"
+      },
+      {
+        "name": "Wallpaper*",
+        "url": "https://www.wallpaper.com/feeds/all",
+        "enabled": true,
+        "category": "fashion-design",
+        "profile": "fashion-news"
+      },
+      {
+        "name": "Highsnobiety",
+        "url": "https://www.highsnobiety.com/feeds/rss/",
+        "enabled": true,
+        "category": "fashion-streetwear",
+        "profile": "fashion-news"
+      },
+      {
+        "name": "Hypebeast",
+        "url": "https://hypebeast.com/feed",
+        "enabled": true,
+        "category": "fashion-streetwear",
+        "profile": "fashion-news"
+      }
     ]
   },
   "webhook": {
